@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>guest_book</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome to the My Database guest_book</h1>
+        </header>
+
+        <form method="POST">
+            <textarea id="query" name="query" rows="10" cols="50"></textarea>
+            <input type="submit" value="Search">
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Website</th>
+                    <th>Date</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+                while ($nt = mysqli_fetch_array($result)) {
+                    $dt = date("m/d/y", strtotime($nt['date']));
+                    $message = nl2br($nt['message']);
+                    echo "<tr>";
+                    echo "<td>{$nt['name']}</td>";
+                    echo "<td>{$nt['email']}</td>";
+                    echo "<td>{$nt['url']}</td>";
+                    echo "<td>$dt</td>";
+                    echo "<td>$message</td>";
+                    echo "</tr>";
+                }
+                ?>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
